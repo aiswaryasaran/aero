@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Booking Invoice</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f9; padding: 20px; }
+        .container { max-width: 600px; margin: auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); border-top: 5px solid #5c67f2; }
+        .invoice-header { display: flex; justify-content: space-between; border-bottom: 2px solid #eee; padding-bottom: 15px; margin-bottom: 20px; }
+        .details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px; }
+        .detail-item { background: #f9f9f9; padding: 10px; border-radius: 4px; }
+        .detail-item strong { display: block; color: #555; font-size: 14px; }
+        .billing-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        .billing-table th, .billing-table td { border-bottom: 1px solid #ddd; padding: 10px; text-align: left; }
+        .billing-table td.amount { text-align: right; }
+        .billing-table tr.total-row td { font-weight: bold; font-size: 18px; color: #5c67f2; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="invoice-header">
+            <h2>Flight Ticket Invoice</h2>
+            <p><strong>Status:</strong> Confirmed</p>
+        </div>
+
+        <div class="details-grid">
+            <div class="detail-item">
+                <strong>Passenger:</strong> {{ first_name }} {{ last_name }}
+            </div>
+            <div class="detail-item">
+                <strong>Email:</strong> {{ email }}
+            </div>
+            <div class="detail-item">
+                <strong>Departure:</strong> {{ from_place }}
+            </div>
+            <div class="detail-item">
+                <strong>Destination:</strong> {{ to_place }}
+            </div>
+            <div class="detail-item" style="grid-column: span 2;">
+                <strong>Seat Class:</strong> {{ class_type }}
+            </div>
+        </div>
+
+        <h3>Billing Breakdown</h3>
+        <table class="billing-table">
+            <tr>
+                <td>Base Fare ({{ class_type }})</td>
+                <td class="amount">$ $\$${"%.2f"|format(base_fare)}</td>
+            </tr>
+            <tr>
+                <td>Taxes (12%)</td>
+                <td class="amount">$ $\$${"%.2f"|format(tax)}</td>
+            </tr>
+            <tr>
+                <td>Service Fee</td>
+                <td class="amount">$ $\$${"%.2f"|format(service_fee)}</td>
+            </tr>
+            <tr class="total-row">
+                <td>Total Price</td>
+                <td class="amount">$ $\$${"%.2f"|format(total_price)}</td>
+            </tr>
+        </table>
+    </div>
+</body>
+</html>
