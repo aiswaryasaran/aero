@@ -7,7 +7,7 @@ app.secret_key = "airline_billing_secret_key"
 PRICING = {
     "Economy": 150.00,
     "Business": 450.00,
-    "First Class": 800.00
+    "First Class!!": 800.00
 }
 
 @app.route("/", methods=["GET", "POST"])
